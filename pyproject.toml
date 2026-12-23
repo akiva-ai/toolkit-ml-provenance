@@ -47,6 +47,9 @@ sigstore = [
 ]
 oms = [
   "model-signing>=1.0,<2",
+  # model-signing 1.1.1 imports OpenSSL without declaring it, and sigstore no
+  # longer installs it.
+  "pyOpenSSL>=24.0",
 ]
 hf = [
   "huggingface_hub>=0.23",

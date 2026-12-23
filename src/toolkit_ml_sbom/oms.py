@@ -36,7 +36,7 @@ def _require_oms() -> Any:
     except ImportError as exc:
         raise RuntimeError(
             "OMS model signing needs the 'oms' extra: "
-            'pip install "toolkit-ml-provenance[oms]"'
+            f'pip install "toolkit-ml-provenance[oms]" ({exc})'
         ) from exc
     return model_signing
 

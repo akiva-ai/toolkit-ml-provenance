@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The `oms` extra now installs `pyOpenSSL`. `model-signing` 1.1.1 imports it
+  without declaring it, so `sign-model` and `verify-model` failed on a fresh
+  install once `sigstore` stopped installing it.
+- When the `oms` extra cannot be imported, the error names the missing module.
+
 ## [1.0.0] - 2026-09-26
 
 First release on PyPI (published 2026-10-02): `pip install toolkit-ml-provenance`.
