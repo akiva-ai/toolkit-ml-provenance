@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import builtins
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -22,7 +23,12 @@ from toolkit_ml_sbom.cli import (
     main,
 )
 
-model_signing = pytest.importorskip("model_signing")
+# CI's extras job sets MLSBOM_REQUIRE_NETWORK=1 and installs the extra, so there a
+# failed import is a broken extra and must fail instead of skipping.
+if os.environ.get("MLSBOM_REQUIRE_NETWORK") == "1":
+    import model_signing
+else:
+    model_signing = pytest.importorskip("model_signing")
 
 SCHEMA = json.loads(
     (
